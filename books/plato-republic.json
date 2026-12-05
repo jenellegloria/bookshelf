@@ -14,34 +14,19 @@
  "numerals": "roman",
  "bite": "passage",
  "creditNote": "Short exchanges are grouped and long speeches split into passages; the words are the translator's.",
+ "headings": false,
  "chapters": [
   {
    "n": 1,
-   "title": "What is justice?",
+   "title": "",
    "sections": [
     {
-     "title": "Cephalus: old age and wealth"
-    },
-    {
-     "title": "Polemarchus: helping friends and harming enemies"
-    },
-    {
-     "title": "Thrasymachus: the interest of the stronger"
-    },
-    {
-     "title": "Why anyone agrees to rule"
-    },
-    {
-     "title": "Is injustice wiser and stronger?"
-    },
-    {
-     "title": "The excellence of the soul"
+     "title": ""
     }
    ],
    "steps": [
     {
      "sec": 0,
-     "note": "Going down to the Piraeus",
      "paras": [
       {
        "t": "PERSONS OF THE DIALOGUE.<br>Socrates, who is the narrator.<br>Glaucon.<br>Adeimantus.<br>Polemarchus.<br>Cephalus.<br>Thrasymachus.<br>Cleitophon.<br>And others who are mute auditors.<br><br>The scene is laid in the house of Cephalus at the Piraeus; and the whole dialogue is narrated by Socrates the day after it actually took place to Timaeus, Hermocrates, Critias, and a nameless person, who are introduced in the Timaeus.",
@@ -91,7 +76,6 @@
     },
     {
      "sec": 0,
-     "note": "Cephalus on old age",
      "paras": [
       "Accordingly we went with Polemarchus to his house; and there we found his brothers Lysias and Euthydemus, and with them Thrasymachus the Chalcedonian, Charmantides the Paeanian, and Cleitophon the son of Aristonymus. There too was Cephalus the father of Polemarchus, whom I had not seen for a long time, and I thought him very much aged. He was seated on a cushioned chair, and had a garland on his head, for he had been sacrificing in the court; and there were some other chairs in the room arranged in a semicircle, upon which we sat down by him. He saluted me eagerly, and then he said:—",
       "You don’t come to see me, Socrates, as often as you ought: If I were still able to go and see you I would not ask you to come to me. But at my age I can hardly get to the city, and therefore you should come oftener to the Piraeus. For let me tell you, that the more the pleasures of the body fade away, the greater to me is the pleasure and charm of conversation. Do not then deny my request, but make our house your resort and keep company with these young men; we are old friends, and you will be quite at home with us.",
@@ -118,7 +102,6 @@
     },
     {
      "sec": 0,
-     "note": "Inherited and acquired wealth",
      "paras": [
       "I listened in admiration, and wanting to draw him out, that he might go on—Yes, Cephalus, I said: but I rather suspect that people in general are not convinced by you when you speak thus; they think that old age sits lightly upon you, not because of your happy disposition, but because you are rich, and wealth is well known to be a great comforter.",
       "You are right, he replied; they are not convinced: and there is something in what they say; not, however, so much as they imagine. I might answer them as Themistocles answered the Seriphian who was abusing him and saying that he was famous, not for his own merits but because he was an Athenian: ‘If you had been a native of my country or I of yours, neither of us would have been famous.’ And to those who are not rich and are impatient of old age, the same reply may be made; for to the good poor man old age cannot be a light burden, nor can a bad rich man ever have peace with himself.",
@@ -148,7 +131,6 @@
     },
     {
      "sec": 0,
-     "note": "The greatest blessing of wealth",
      "paras": [
       "Yes, that is very true, but may I ask another question?—What do you consider to be the greatest blessing which you have reaped from your wealth?",
       "One, he said, of which I could not expect easily to convince others. For let me tell you, Socrates, that when a man thinks himself to be near death, fears and cares enter into his mind which he never had before; the tales of a world below and the punishment which is exacted there of deeds done here were once a laughing matter to him, but now he is tormented with the thought that they may be true: either from the weakness of age, or because he is now drawing nearer to that other place, he has a clearer view of these things; suspicions and alarms crowd thickly upon him, and he begins to reflect and consider what wrongs he has done to others. And when he finds that the sum of his transgressions is great he will many a time like a child start up in his sleep for fear, and he is filled with dark forebodings. But to him who is conscious of no sin, sweet hope, as Pindar charmingly says, is the kind nurse of his age:",
@@ -182,8 +164,7 @@
      }
     },
     {
-     "sec": 1,
-     "note": "What Simonides meant",
+     "sec": 0,
      "paras": [
       [
        "Tell me then, O thou heir of the argument, what did Simonides say, and according to you truly say, about justice?",
@@ -242,8 +223,7 @@
      }
     },
     {
-     "sec": 1,
-     "note": "Is justice useful in peace?",
+     "sec": 0,
      "paras": [
       [
        "But when a man is well, my dear Polemarchus, there is no need of a physician?",
@@ -312,8 +292,7 @@
      }
     },
     {
-     "sec": 1,
-     "note": "The just man as a thief",
+     "sec": 0,
      "paras": [
       [
        "Then justice is not good for much. But let us consider this further point: Is not he who can best strike a blow in a boxing match or in any kind of fighting best able to ward off a blow?",
@@ -385,8 +364,7 @@
      }
     },
     {
-     "sec": 1,
-     "note": "Can the just harm anyone?",
+     "sec": 0,
      "paras": [
       [
        "But ought the just to injure any one at all?",
@@ -456,8 +434,7 @@
      }
     },
     {
-     "sec": 2,
-     "note": "Thrasymachus breaks in",
+     "sec": 0,
      "paras": [
       "Several times in the course of the discussion Thrasymachus had made an attempt to get the argument into his own hands, and had been put down by the rest of the company, who wanted to hear the end. But when Polemarchus and I had done speaking and there was a pause, he could no longer hold his peace; and, gathering himself up, he came at us like a wild beast, seeking to devour us. We were quite panic-stricken at the sight of him.",
       "He roared out to the whole company: What folly, Socrates, has taken possession of you all? And why, sillybillies, do you knock under to one another? I say that if you want really to know what justice is, you should not only ask but answer, and you should not seek honour to yourself from the refutation of an opponent, but have your own answer; for there is many a one who can ask and cannot answer. And now I will not have you say that justice is duty or advantage or profit or gain or interest, for this sort of nonsense will not do for me; I must have clearness and accuracy.",
@@ -490,8 +467,7 @@
      }
     },
     {
-     "sec": 2,
-     "note": "The interest of the stronger",
+     "sec": 0,
      "paras": [
       [
        "But what if I give you an answer about justice other and better, he said, than any of these? What do you deserve to have done to you?",
@@ -535,8 +511,7 @@
      }
     },
     {
-     "sec": 2,
-     "note": "Rulers who make mistakes",
+     "sec": 0,
      "paras": [
       [
        "Well, he said, have you never heard that forms of government differ; there are tyrannies, and there are democracies, and there are aristocracies?",
@@ -589,8 +564,7 @@
      }
     },
     {
-     "sec": 2,
-     "note": "The ruler in the strict sense",
+     "sec": 0,
      "paras": [
       [
        "Nothing can be clearer, Socrates, said Polemarchus.",
@@ -638,8 +612,7 @@
      }
     },
     {
-     "sec": 2,
-     "note": "What every art looks after",
+     "sec": 0,
      "paras": [
       [
        "Enough, I said, of these civilities. It will be better that I should ask you a question: Is the physician, taken in that strict sense of which you are speaking, a healer of the sick or a maker of money? And remember that I am now speaking of the true physician.",
@@ -680,8 +653,7 @@
      }
     },
     {
-     "sec": 2,
-     "note": "No ruler seeks his own interest",
+     "sec": 0,
      "paras": [
       [
        "Then medicine does not consider the interest of medicine, but the interest of the body?",
@@ -730,8 +702,7 @@
      }
     },
     {
-     "sec": 2,
-     "note": "The shepherd and the sheep",
+     "sec": 0,
      "paras": [
       "Because you fancy that the shepherd or neatherd fattens or tends the sheep or oxen with a view to their own good and not to the good of himself or his master; and you further imagine that the rulers of states, if they are true rulers, never think of their subjects as sheep, and that they are not studying their own advantage day and night. Oh, no; and so entirely astray are you in your ideas about the just and unjust as not even to know that justice and the just are in reality another’s good; that is to say, the interest of the ruler and stronger, and the loss of the subject and servant; and injustice the opposite; for the unjust is lord over the truly simple and just: he is the stronger, and his subjects do what is for his interest, and minister to his happiness, which is very far from being their own.",
       "Consider further, most foolish Socrates, that the just is always a loser in comparison with the unjust. First of all, in private contracts: wherever the unjust is the partner of the just you will find that, when the partnership is dissolved, the unjust man has always more and the just less. Secondly, in their dealings with the State: when there is an income-tax, the just man will pay more and the unjust less on the same amount of income; and when there is anything to be received the one gains nothing and the other much. Observe also what happens when they take an office; there is the just man neglecting his affairs and perhaps suffering other losses, and getting nothing out of the public, because he is just; moreover he is hated by his friends and acquaintance for refusing to serve them in unlawful ways.",
@@ -757,8 +728,7 @@
      }
     },
     {
-     "sec": 3,
-     "note": "Thrasymachus is asked to stay",
+     "sec": 0,
      "paras": [
       "Thrasymachus, when he had thus spoken, having, like a bath-man, deluged our ears with his words, had a mind to go away. But the company would not let him; they insisted that he should remain and defend his position; and I myself added my own humble request that he would not leave us. Thrasymachus, I said to him, excellent man, how suggestive are your remarks! And are you going to run away before you have fairly taught or learned whether they are true or not? Is the attempt to determine the way of man’s life so small a matter in your eyes—to determine how life may be passed by each one of us to the greatest advantage?",
       "And do I differ from you, he said, as to the importance of the enquiry?",
@@ -785,8 +755,7 @@
      }
     },
     {
-     "sec": 3,
-     "note": "The art of pay",
+     "sec": 0,
      "paras": [
       [
        "Then why in the case of lesser offices do men never take them willingly without payment, unless under the idea that they govern for the advantage not of themselves but of others? Let me ask you a question: Are not the several arts different, by reason of their each having a separate function? And, my dear illustrious friend, do say what you think, that we may make a little progress.",
@@ -834,8 +803,7 @@
      }
     },
     {
-     "sec": 3,
-     "note": "Why good people agree to rule",
+     "sec": 0,
      "paras": [
       "Then now, Thrasymachus, there is no longer any doubt that neither arts nor governments provide for their own interests; but, as we were before saying, they rule and provide for the interests of their subjects who are the weaker and not the stronger—to their good they attend and not to the good of the superior. And this is the reason, my dear Thrasymachus, why, as I was just now saying, no one is willing to govern; because no one likes to take in hand the reformation of evils which are not his concern without remuneration. For, in the execution of his work, and in giving his orders to another, the true artist does not regard his own interest, but always that of his subjects; and therefore in order that rulers may be willing to rule, they must be paid in one of three modes of payment, money, or honour, or a penalty for refusing.",
       [
@@ -865,8 +833,7 @@
      }
     },
     {
-     "sec": 4,
-     "note": "Is injustice a virtue?",
+     "sec": 0,
      "paras": [
       [
        "I for my part deem the life of the just to be the more advantageous, he answered.",
@@ -927,8 +894,7 @@
      }
     },
     {
-     "sec": 4,
-     "note": "Wanting more than others",
+     "sec": 0,
      "paras": [
       [
        "Very true, I said; that is what I have to do: But will you be so good as answer yet one more question? Does the just man try to gain any advantage over the just?",
@@ -973,8 +939,7 @@
      }
     },
     {
-     "sec": 4,
-     "note": "The musician and the physician",
+     "sec": 0,
      "paras": [
       [
        "Very good, Thrasymachus, I said; and now to take the case of the arts: you would admit that one man is a musician and another not a musician?",
@@ -1038,8 +1003,7 @@
      }
     },
     {
-     "sec": 4,
-     "note": "Can the unjust act together?",
+     "sec": 0,
      "paras": [
       [
        "Thrasymachus made all these admissions, not fluently, as I repeat them, but with extreme reluctance; it was a hot summer’s day, and the perspiration poured from him in torrents; and then I saw what I had never seen before, Thrasymachus blushing. As we were now agreed that justice was virtue and wisdom, and injustice vice and ignorance, I proceeded to another point:",
@@ -1087,8 +1051,7 @@
      }
     },
     {
-     "sec": 4,
-     "note": "Injustice within one person",
+     "sec": 0,
      "paras": [
       [
        "How good of you, I said; but I should like to know also whether injustice, having this tendency to arouse hatred, wherever existing, among slaves or among freemen, will not make them hate one another and set them at variance and render them incapable of common action?",
@@ -1132,8 +1095,7 @@
      }
     },
     {
-     "sec": 5,
-     "note": "Each thing has an end",
+     "sec": 0,
      "paras": [
       [
        "I will proceed by asking a question: Would you not say that a horse has some end?",
@@ -1195,8 +1157,7 @@
      }
     },
     {
-     "sec": 5,
-     "note": "The excellence of the soul",
+     "sec": 0,
      "paras": [
       [
        "Well; and has not the soul an end which nothing else can fulfil? for example, to superintend and command and deliberate and the like. Are not these functions proper to the soul, and can they rightly be assigned to any other?",
@@ -1247,42 +1208,6 @@
   }
  ],
  "badges": [
-  {
-   "id": "c1s0",
-   "ic": "🕯️",
-   "name": "Threshold of old age",
-   "d": "Finish Book I, section 1"
-  },
-  {
-   "id": "c1s1",
-   "ic": "📜",
-   "name": "Heir of the argument",
-   "d": "Finish Book I, section 2"
-  },
-  {
-   "id": "c1s2",
-   "ic": "🦁",
-   "name": "Shaving a lion",
-   "d": "Finish Book I, section 3"
-  },
-  {
-   "id": "c1s3",
-   "ic": "🪙",
-   "name": "The art of pay",
-   "d": "Finish Book I, section 4"
-  },
-  {
-   "id": "c1s4",
-   "ic": "🗡️",
-   "name": "Half-villains",
-   "d": "Finish Book I, section 5"
-  },
-  {
-   "id": "c1s5",
-   "ic": "🔥",
-   "name": "Feast of Bendis",
-   "d": "Finish Book I, section 6"
-  },
   {
    "id": "ch1",
    "ic": "🏆",

@@ -16,7 +16,7 @@
 
   let BOOK;
   try{
-    const r = await fetch(`books/${bookId}.json`);
+    const r = await fetch(`books/${bookId}.json`, {cache: "no-cache"});
     if(!r.ok) throw new Error(r.status);
     BOOK = await r.json();
   }catch(e){ return fail("That book couldn't be loaded."); }
@@ -88,7 +88,7 @@
   }
   function renderTrail(){
     $("#chapters").innerHTML = `<a class="chtab home" href="index.html" aria-label="Back to library">← Library</a>` +
-      CHAPTERS.map((c,k) => `<button class="chtab" data-ch="${k}" aria-current="${k===B.ch}">${L(c, true)}${chDone(k) ? " ✓" : ""}${k===B.ch ? ": " + c.title : ""}</button>`).join("");
+      CHAPTERS.map((c,k) => `<button class="chtab" data-ch="${k}" aria-current="${k===B.ch}">${L(c, true)}${chDone(k) ? " ✓" : ""}${k===B.ch && c.title ? ": " + c.title : ""}</button>`).join("");
     const ct = $("#chapters [aria-current=true]"); if(ct) ct.scrollIntoView({inline:"nearest", block:"nearest"});
     let h = "";
     STEPS.forEach((st,i) => {
@@ -113,7 +113,7 @@
     let h = "";
     if(P.intro && i===0){
       h += `<section class="intro">
-        <h2>${L(CHAPTERS[B.ch])}: ${CHAPTERS[B.ch].title}</h2>
+        <h2>${L(CHAPTERS[B.ch])}${CHAPTERS[B.ch].title ? ": " + CHAPTERS[B.ch].title : ""}</h2>
         <ul>
           <li>${STEPS.length} short steps, about 2 minutes each.</li>${B.ch>0 ? "<li>Your XP, level, combo, and badges carry over.</li>" : ""}
           <li>Read a bite, answer one question, earn XP and level up.</li>
@@ -122,9 +122,11 @@
         <button class="btn gold" id="introGo">Start reading <span class="pts">+5 XP</span></button>
       </section>`;
     }
-    h += `<article class="card" aria-labelledby="noteH">
-      <p class="where">Step ${i+1} of ${STEPS.length}, section ${st.sec+1}: ${SECTIONS[st.sec].title}</p>
-      <h2 class="note" id="noteH">${st.note}</h2>
+    // Some books have no step headings or section titles (only the author's text is shown).
+    const secT = SECTIONS[st.sec].title;
+    h += `<article class="card" aria-labelledby="${st.note ? "noteH" : "whereH"}">
+      <p class="where" id="whereH">Step ${i+1} of ${STEPS.length}${secT ? `, section ${st.sec+1}: ${secT}` : ""}</p>
+      ${st.note ? `<h2 class="note" id="noteH">${st.note}</h2>` : ""}
       <div class="text${rev<total ? " biting" : ""}">`;
     const used = new Set();
     st.paras.slice(0, rev).forEach((p,k) => { h += paraHTML(p, st, used, newPara && k===rev-1); });

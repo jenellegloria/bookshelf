@@ -7,9 +7,9 @@
 
   let books = [];
   try{
-    const idx = await (await fetch("books/index.json")).json();
+    const idx = await (await fetch("books/index.json", {cache: "no-cache"})).json();
     books = await Promise.all(idx.books.map(async e => {
-      try{ const b = await (await fetch(`books/${e.file}`)).json(); return b; }catch(err){ return null; }
+      try{ const b = await (await fetch(`books/${e.file}`, {cache: "no-cache"})).json(); return b; }catch(err){ return null; }
     }));
     books = books.filter(Boolean);
   }catch(e){
@@ -33,7 +33,7 @@
       return `<a class="book" href="reader.html?book=${encodeURIComponent(b.id)}">
         <h2>${escHTML(b.title)}</h2>
         <p class="by">${escHTML(b.byline || `${b.author}, ${b.year}`)} · ${b.chapters.length} ${b.chapters.length === 1 ? (b.unit || "Chapter").toLowerCase() : (b.unitPlural || "chapters")}</p>
-        <div class="meta"><span>${started ? `${UI.chLabel(b, ch, true)}: ${escHTML(ch.title)}` : "Not started"}</span><span><b>${done}</b> of ${total} steps</span></div>
+        <div class="meta"><span>${started ? `${UI.chLabel(b, ch, true)}${ch.title ? ": " + escHTML(ch.title) : ""}` : "Not started"}</span><span><b>${done}</b> of ${total} steps</span></div>
         <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
         <span class="btn ${started ? "gold" : "ghost"}">${started ? "Continue" : "Start"}</span>
       </a>`;
