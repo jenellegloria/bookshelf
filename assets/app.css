@@ -81,9 +81,12 @@ main{max-width:720px;margin:0 auto;padding:8px 22px 160px}
 .note{font:500 clamp(23px,5.6vw,30px)/1.25 var(--read);margin:0 0 30px;letter-spacing:-.01em;text-wrap:balance;max-width:24em}
 .text p{font-size:var(--fs);line-height:1.78;margin:0 0 1.3em;max-width:34em;transition:opacity .5s ease}
 body.clearfont .text p{line-height:1.68}
-.text.biting p{opacity:.38}
-.text.biting p:last-child{opacity:1}
-.text p.new{animation:in .6s ease-out}
+.text.biting > p,.text.biting > .bite{opacity:.38;transition:opacity .5s ease}
+.text.biting > :last-child{opacity:1}
+.text p.new,.text .bite.new{animation:in .6s ease-out}
+.text .bite{margin:0 0 1.3em}
+.text .bite p{margin-bottom:.75em}
+.text .bite p:last-child{margin-bottom:0}
 @keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .text p.key{background:var(--gold-soft);border-radius:14px;padding:16px 20px;margin-left:-20px;margin-right:-20px;max-width:none}
 .text p.verse{font-style:italic;padding-left:1.4em}

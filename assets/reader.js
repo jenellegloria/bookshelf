@@ -22,6 +22,8 @@
   }catch(e){ return fail("That book couldn't be loaded."); }
 
   const CHAPTERS = BOOK.chapters;
+  const L = (c, short) => UI.chLabel(BOOK, c, short);
+  const BITE = BOOK.bite || "paragraph";
   const B = RQ.loadBook(bookId);
   if(!(B.ch < CHAPTERS.length)) B.ch = 0;
   document.title = `${BOOK.title}: Reading Quest`;
@@ -58,6 +60,8 @@
     ).join("");
   }
   function paraHTML(p, st, used, isNew){
+    // A bite can be a group of short paragraphs (dialogue), shown together.
+    if(Array.isArray(p)) return `<div class="bite${isNew ? " new" : ""}">${p.map(q => paraHTML(q, st, used, false)).join("")}</div>`;
     let t = typeof p==="string" ? p : p.t;
     const cls = [typeof p==="string" ? "" : p.cls, isNew ? "new" : ""].join(" ").trim();
     Object.keys(st.words || {}).forEach(w => {
@@ -80,11 +84,11 @@
   /* ---------- Rendering ---------- */
   function renderHUD(){
     UI.renderHUD();
-    $("#stepsTxt").textContent = `Ch. ${CHAPTERS[B.ch].n}: ${doneCount()} of ${STEPS.length} steps`;
+    $("#stepsTxt").textContent = `${L(CHAPTERS[B.ch], true)}: ${doneCount()} of ${STEPS.length} steps`;
   }
   function renderTrail(){
     $("#chapters").innerHTML = `<a class="chtab home" href="index.html" aria-label="Back to library">← Library</a>` +
-      CHAPTERS.map((c,k) => `<button class="chtab" data-ch="${k}" aria-current="${k===B.ch}">Ch. ${c.n}${chDone(k) ? " ✓" : ""}${k===B.ch ? ": " + c.title : ""}</button>`).join("");
+      CHAPTERS.map((c,k) => `<button class="chtab" data-ch="${k}" aria-current="${k===B.ch}">${L(c, true)}${chDone(k) ? " ✓" : ""}${k===B.ch ? ": " + c.title : ""}</button>`).join("");
     const ct = $("#chapters [aria-current=true]"); if(ct) ct.scrollIntoView({inline:"nearest", block:"nearest"});
     let h = "";
     STEPS.forEach((st,i) => {
@@ -109,7 +113,7 @@
     let h = "";
     if(P.intro && i===0){
       h += `<section class="intro">
-        <h2>Chapter ${CHAPTERS[B.ch].n}: ${CHAPTERS[B.ch].title}</h2>
+        <h2>${L(CHAPTERS[B.ch])}: ${CHAPTERS[B.ch].title}</h2>
         <ul>
           <li>${STEPS.length} short steps, about 2 minutes each.</li>${B.ch>0 ? "<li>Your XP, level, combo, and badges carry over.</li>" : ""}
           <li>Read a bite, answer one question, earn XP and level up.</li>
@@ -126,7 +130,7 @@
     st.paras.slice(0, rev).forEach((p,k) => { h += paraHTML(p, st, used, newPara && k===rev-1); });
     h += `</div>`;
     if(!read && !done){
-      if(rev < total) h += `<button class="btn ghost" id="more">Next paragraph <span class="pts">+1</span></button><p class="progress-mini">Paragraph ${rev} of ${total}</p>`;
+      if(rev < total) h += `<button class="btn ghost" id="more">Next ${BITE} <span class="pts">+1</span></button><p class="progress-mini">${BITE[0].toUpperCase() + BITE.slice(1)} ${rev} of ${total}</p>`;
       else h += `<button class="btn" id="readDone">I've read this <span class="pts">+10 XP</span></button>`;
     }
     if(read || done) h += quizHTML(i);
@@ -134,12 +138,12 @@
     <div class="nav">
       <button class="btn ghost" id="prev" ${i===0 ? "disabled style='opacity:.4'" : ""}>Back</button>
       ${(i===STEPS.length-1 && CHAPTERS[B.ch+1])
-        ? `<button class="btn ${done ? "" : "ghost"}" id="nextChNav">Chapter ${CHAPTERS[B.ch+1].n}</button>`
+        ? `<button class="btn ${done ? "" : "ghost"}" id="nextChNav">${L(CHAPTERS[B.ch+1])}</button>`
         : `<button class="btn ${done ? "" : "ghost"}" id="next" ${i===STEPS.length-1 ? "disabled style='opacity:.4'" : ""}>${done ? "Next step" : "Skip ahead"}</button>`}
     </div>
-    <p class="credit">Text: ${BOOK.author}, <em>${BOOK.title}</em> (${BOOK.year}), public domain, via <a href="${BOOK.source}" target="_blank" rel="noopener">${BOOK.sourceName || "Project Gutenberg"}</a>. Long paragraphs are split into bites; the words are the author's.</p>`;
+    <p class="credit">Text: ${BOOK.author}, <em>${BOOK.title}</em>${BOOK.translator ? `, translated by ${BOOK.translator}` : ""} (${BOOK.yearLabel || BOOK.year}), public domain, via <a href="${BOOK.source}" target="_blank" rel="noopener">${BOOK.sourceName || "Project Gutenberg"}</a>. ${BOOK.creditNote || "Long paragraphs are split into bites; the words are the author's."}</p>`;
     main.innerHTML = h;
-    if(newPara){ const n = main.querySelector("p.new"); if(n) n.scrollIntoView({block:"nearest", behavior: reduced ? "auto" : "smooth"}); }
+    if(newPara){ const n = main.querySelector(".new"); if(n) n.scrollIntoView({block:"nearest", behavior: reduced ? "auto" : "smooth"}); }
   }
   // Same shuffle as the prototype, so answer order doesn't change for existing readers.
   function optOrder(n, seed){
@@ -211,10 +215,10 @@
   function finale(){
     UI.confetti(); UI.blip("lvl");
     const c = CHAPTERS[B.ch], nx = CHAPTERS[B.ch+1];
-    const o = UI.overlay(`<div class="lvlup"><div class="big">🏆</div><h2>Chapter ${c.n} cleared</h2>
+    const o = UI.overlay(`<div class="lvlup"><div class="big">🏆</div><h2>${L(c)} cleared</h2>
       <div class="stats"><div><b>${G.xp}</b><span>XP</span></div><div><b>${G.best}</b><span>Best combo</span></div><div><b>${Object.keys(G.words).length}</b><span>Words</span></div></div>
-      ${nx ? `<button class="btn gold" id="nextCh" style="margin-bottom:10px">Start Chapter ${nx.n}</button>`
-           : (c.next ? `<p style="font-size:15px">Chapter ${c.n+1}, “${c.next},” isn't in the app yet.</p>` : `<p style="font-size:15px">That's the end of the book.</p>`)}
+      ${nx ? `<button class="btn gold" id="nextCh" style="margin-bottom:10px">Start ${L(nx)}</button>`
+           : (c.next ? `<p style="font-size:15px">${L({n: c.n+1})}, “${c.next},” isn't in the app yet.</p>` : `<p style="font-size:15px">That's the end of the book.</p>`)}
       ${nx ? `<button class="btn ghost" data-close>Done</button>` : `<a class="btn gold" href="index.html" style="text-decoration:none">Back to library</a>`}</div>`);
     const nb = o.querySelector("#nextCh"); if(nb) nb.onclick = () => { o.remove(); toChapter(B.ch+1); };
   }

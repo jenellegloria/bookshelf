@@ -32,8 +32,8 @@
       const pct = total ? Math.round(done/total*100) : 0;
       return `<a class="book" href="reader.html?book=${encodeURIComponent(b.id)}">
         <h2>${escHTML(b.title)}</h2>
-        <p class="by">${escHTML(b.author)}, ${b.year} · ${b.chapters.length} chapters</p>
-        <div class="meta"><span>${started ? `Ch. ${ch.n}: ${escHTML(ch.title)}` : "Not started"}</span><span><b>${done}</b> of ${total} steps</span></div>
+        <p class="by">${escHTML(b.byline || `${b.author}, ${b.year}`)} · ${b.chapters.length} ${b.chapters.length === 1 ? (b.unit || "Chapter").toLowerCase() : (b.unitPlural || "chapters")}</p>
+        <div class="meta"><span>${started ? `${UI.chLabel(b, ch, true)}: ${escHTML(ch.title)}` : "Not started"}</span><span><b>${done}</b> of ${total} steps</span></div>
         <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
         <span class="btn ${started ? "gold" : "ghost"}">${started ? "Continue" : "Start"}</span>
       </a>`;

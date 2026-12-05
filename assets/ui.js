@@ -4,6 +4,9 @@ const UI = (() => {
   const G = RQ.G;
   const $ = s => document.querySelector(s);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* A book can call its parts something other than chapters, e.g. {"unit":"Book","unitShort":"Book","numerals":"roman"}. */
+  const toRoman = n => { let r = "", v = [[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]; for(const [a,s] of v) while(n >= a){ r += s; n -= a; } return r; };
+  const chLabel = (book, c, short) => `${short ? (book.unitShort || "Ch.") : (book.unit || "Chapter")} ${book.numerals === "roman" ? toRoman(c.n) : c.n}`;
   const escHTML = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
   let actx = null;
@@ -218,6 +221,6 @@ const UI = (() => {
     if(G.sprints >= 1) unlockGlobal("sprint");
   }
 
-  return {$, reduced, escHTML, blip, floatXP, toast, renderHUD, setBadgeCounter, award, sheet, closeSheet, applySettings,
+  return {$, reduced, escHTML, chLabel, blip, floatXP, toast, renderHUD, setBadgeCounter, award, sheet, closeSheet, applySettings,
     badgeSheet, settingsSheet, confetti, overlay, levelUp, renderTimer, initSprints, checkGlobalBadges};
 })();
