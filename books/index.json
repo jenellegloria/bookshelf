@@ -1,6 +1,7 @@
 {
- "books": [
-  { "id": "dewey-how-we-think", "file": "dewey-how-we-think.json" },
-  { "id": "plato-republic", "file": "plato-republic.json" }
- ]
+  "books": [
+    { "id": "dewey-how-we-think", "file": "dewey-how-we-think.json" },
+    { "id": "plato-republic", "file": "plato-republic.json" },
+    { "id": "homer-iliad", "file": "homer-iliad.json" }
+  ]
 }
