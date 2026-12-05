@@ -1,0 +1,7 @@
+# Only the reading app is published. Notes, the old prototype, and tools stay local.
+README.md
+CLAUDE.md
+CONTRIBUTING.md
+prototype/
+tools/
+.claude/

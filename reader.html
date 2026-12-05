@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reading Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,700;1,7..72,400;1,7..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="hud">
+  <div class="hud-in">
+    <div class="lvl">
+      <div class="lvl-num" id="lvlNum">1</div>
+      <div class="lvl-txt"><span class="lvl-name" id="lvlName">Daydreamer</span><span class="xp-txt" id="xpTxt">0 XP</span></div>
+    </div>
+    <div class="hud-btns">
+      <button class="chip" id="focusBtn" aria-label="Focus sprint timer"><span id="focusTxt">Focus</span></button>
+      <button class="chip" id="badgeBtn" aria-label="Badges">Badges <span id="badgeCount" class="count">0</span></button>
+      <button class="chip" id="setBtn" aria-label="Reading settings">Aa</button>
+    </div>
+    <div class="combo"><span id="comboTxt">Combo <b>0</b></span><span id="stepsTxt"></span></div>
+  </div>
+  <div class="xpbar" role="progressbar" aria-label="Progress to next level" id="xpbar"><div class="xpfill" id="xpfill"></div></div>
+</header>
+<nav class="chapters" id="chapters" aria-label="Chapters"></nav>
+<div class="trail-wrap"><nav class="trail" id="trail" aria-label="Chapter steps"></nav></div>
+<main id="main"></main>
+<canvas id="confetti" hidden></canvas>
+<script src="assets/progress.js"></script>
+<script src="assets/ui.js"></script>
+<script src="assets/reader.js"></script>
+</body>
+</html>
