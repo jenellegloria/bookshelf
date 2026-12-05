@@ -194,7 +194,7 @@ const UI = (() => {
         sh.querySelector("#endSprint").onclick = () => { G.sprintEnd = null; RQ.saveGlobal(); closeSheet(); renderTimer(); };
         return;
       }
-      const sh = sheet(`<h2>Focus sprint</h2><p style="margin:-4px 0 14px;color:var(--muted)">Pick a length and read until the timer ends. Short is fine.</p>
+      const sh = sheet(`<h2>Focus sprint</h2><p style="margin:-4px 0 14px;color:var(--muted)">Pick a length and read until the timer ends.</p>
         <div class="sprints">${SPRINTS.map(p => `<button class="btn ghost" data-sp="${p.m}">${p.m} min <span class="pts">+${p.x}</span></button>`).join("")}</div>`);
       sh.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => { G.sprintMins = +b.dataset.sp; G.sprintEnd = Date.now() + G.sprintMins*60000; RQ.saveGlobal(); closeSheet(); renderTimer(); toast(`Sprint started: ${G.sprintMins} minutes.`); });
     };
