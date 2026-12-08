@@ -3,6 +3,7 @@
     { "id": "dewey-how-we-think", "file": "dewey-how-we-think.json" },
     { "id": "plato-republic", "file": "plato-republic.json" },
     { "id": "homer-iliad", "file": "homer-iliad.json" },
+    { "id": "melville-moby-dick", "file": "melville-moby-dick.json" },
     { "id": "austen-pride-and-prejudice", "file": "austen-pride-and-prejudice.json" }
   ]
 }
