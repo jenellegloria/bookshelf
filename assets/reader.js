@@ -107,8 +107,9 @@
     const read = !!P.read[i], done = !!P.quiz[i];
     // A rewritten question has q.rev > 1. Wrong answers saved against an older version point at
     // different options, so they're cleared. Whether the step was completed is kept.
-    const qrev = st.q.rev || 1; P.qrev = P.qrev || {};
-    if((P.qrev[i] || 1) !== qrev){ P.wrong[i] = []; P.qrev[i] = qrev; save(); }
+    // Some steps have no question: there, "I've read this" completes the step.
+    if(st.q){ const qrev = st.q.rev || 1; P.qrev = P.qrev || {};
+      if((P.qrev[i] || 1) !== qrev){ P.wrong[i] = []; P.qrev[i] = qrev; save(); } }
     const rev = (G.settings.bite && !read && !done) ? Math.min(total, P.revealed[i] || 1) : total;
     let h = "";
     if(P.intro && i===0){
@@ -116,7 +117,7 @@
         <h2>${L(CHAPTERS[B.ch])}${CHAPTERS[B.ch].title ? ": " + CHAPTERS[B.ch].title : ""}</h2>
         <ul>
           <li>${STEPS.length} short steps, about 2 minutes each.</li>${B.ch>0 ? "<li>Your XP, level, combo, and badges carry over.</li>" : ""}
-          <li>Read a bite, answer one question, earn XP and level up.</li>
+          <li>${STEPS.some(s => s.q) ? "Read a bite, answer one question, earn XP and level up." : "Read each step, earn XP and level up."}</li>
           <li>Underlined words are tappable definitions (+2 XP each).</li>
         </ul>
         <button class="btn gold" id="introGo">Start reading <span class="pts">+5 XP</span></button>
@@ -135,7 +136,7 @@
       if(rev < total) h += `<button class="btn ghost" id="more">Next ${BITE} <span class="pts">+1</span></button><p class="progress-mini">${BITE[0].toUpperCase() + BITE.slice(1)} ${rev} of ${total}</p>`;
       else h += `<button class="btn" id="readDone">I've read this <span class="pts">+10 XP</span></button>`;
     }
-    if(read || done) h += quizHTML(i);
+    if((read || done) && st.q) h += quizHTML(i);
     h += `</article>
     <div class="nav">
       <button class="btn ghost" id="prev" ${i===0 ? "disabled style='opacity:.4'" : ""}>Back</button>
@@ -175,6 +176,7 @@
     const i = P.step;
     if(t.id==="introGo"){ P.intro = false; award(5, t); renderStep(); return; }
     if(t.id==="more"){ P.revealed[i] = (P.revealed[i] || 1) + 1; G.xp += 1; UI.floatXP(1, t); UI.blip("good"); save(); renderHUD(); renderStep(true); return; }
+    if(t.id==="readDone" && !STEPS[i].q){ P.read[i] = true; P.quiz[i] = "read"; award(10, t); stepDone(i); return; }
     if(t.id==="readDone"){ P.read[i] = true; award(10, t); renderStep(); const q = $("#quiz"); if(q) q.scrollIntoView({block:"start", behavior: reduced ? "auto" : "smooth"}); return; }
     if(t.id==="nextChNav") return toChapter(B.ch+1);
     if(t.id==="prev") return go(i-1);
@@ -189,16 +191,19 @@
         P.quiz[i] = first ? "first" : "second";
         P.read[i] = true;
         award(pts, t);
-        renderTrail(); renderStep(); renderHUD();
+        stepDone(i);
         const w = main.querySelector(".why"); if(w) w.scrollIntoView({block:"nearest", behavior: reduced ? "auto" : "smooth"});
-        if(doneCount()===STEPS.length && !P.chapterBonus){ P.chapterBonus = true; save(); setTimeout(() => { award(50, null); setTimeout(finale, 900); }, 900); }
-        else { const si = STEPS[i].sec; if(STEPS.every((st,j) => st.sec!==si || P.quiz[j])) setTimeout(() => UI.toast(`Section ${si+1} done. Good moment to stand up and stretch.`), 1600); }
       } else {
         P.wrong[i] = [...(P.wrong[i] || []), k]; G.combo = 0; UI.blip("bad"); save(); renderHUD();
         renderStep(); const opt = main.querySelector(`[data-opt="${k}"]`); if(opt) opt.classList.add("shake");
       }
     }
   });
+  function stepDone(i){
+    renderTrail(); renderStep(); renderHUD();
+    if(doneCount()===STEPS.length && !P.chapterBonus){ P.chapterBonus = true; save(); setTimeout(() => { award(50, null); setTimeout(finale, 900); }, 900); }
+    else { const si = STEPS[i].sec; if(STEPS.every((st,j) => st.sec!==si || P.quiz[j])) setTimeout(() => UI.toast(`Section ${si+1} done. Good moment to stand up and stretch.`), 1600); }
+  }
   $("#chapters").addEventListener("click", e => { const b = e.target.closest("[data-ch]"); if(b) toChapter(+b.dataset.ch); });
   $("#trail").addEventListener("click", e => { const d = e.target.closest("[data-go]"); if(d) go(+d.dataset.go); });
 
