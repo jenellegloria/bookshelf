@@ -4,6 +4,7 @@
     { "id": "plato-republic", "file": "plato-republic.json" },
     { "id": "homer-iliad", "file": "homer-iliad.json" },
     { "id": "aurelius-meditations", "file": "aurelius-meditations.json" },
+    { "id": "james-talks-to-teachers", "file": "james-talks-to-teachers.json" },
     { "id": "melville-moby-dick", "file": "melville-moby-dick.json" },
     { "id": "austen-pride-and-prejudice", "file": "austen-pride-and-prejudice.json" }
   ]
