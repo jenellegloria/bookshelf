@@ -38,7 +38,25 @@ const RQ = (() => {
     {min:8900, name:"Play into work",        d:"Meanings fitted to real materials."},
     {min:9800, name:"Exact speaker",         d:"Words used to fix a meaning precisely."},
     {min:10800, name:"Observer",             d:"Observation as active search."},
-    {min:11900, name:"Playful and serious",  d:"The ideal mental condition."}
+    {min:11900, name:"Playful and serious",  d:"The ideal mental condition."},
+    // Added with Meditations, Talks to Teachers, Moby-Dick and Pride and Prejudice (Dec 2026).
+    // The gaps grow on purpose: later levels take longer.
+    {min:13100, name:"First impressions",    d:"Austen's first title: judgements formed too quickly."},
+    {min:14500, name:"Loomings",             d:"The first sense of a voyage ahead."},
+    {min:16100, name:"Beats of attention",   d:"Attention renewed again and again, never held still."},
+    {min:17900, name:"Hooks to fish it up",  d:"Ideas tied to many others, so they can be recalled."},
+    {min:19900, name:"Gam",                  d:"Two ships stopping at sea to trade news."},
+    {min:22100, name:"Extensive reader",     d:"“The improvement of her mind by extensive reading.”"},
+    {min:24600, name:"No exceptions",        d:"A new habit kept without a single lapse."},
+    {min:27400, name:"Retreat within",       d:"The quietest place to withdraw to is one's own soul."},
+    {min:30500, name:"Mast-head watcher",    d:"A long lookout kept without drifting off."},
+    {min:34000, name:"Candid judge",         d:"Ready to think well of others, and to look again."},
+    {min:37900, name:"Second wind",          d:"Effort carried past the first layer of fatigue."},
+    {min:42200, name:"Keeps its colour",     d:"Like the emerald, good whatever anyone says."},
+    {min:47000, name:"Slow-sinking line",    d:"Attention let out steadily, not all at once."},
+    {min:52300, name:"Citadel keeper",       d:"A mind free from passions is a refuge."},
+    {min:58200, name:"Till this moment",     d:"“Till this moment I never knew myself.”"},
+    {min:64800, name:"Whole drama",          d:"Three acts can be the whole play."}
   ];
 
   const GLOBAL_BADGES = [
@@ -119,6 +137,19 @@ const RQ = (() => {
   const saveGlobal = () => write(GLOBAL_KEY, G);
   const loadBook = id => normBook(read(BOOK_PREFIX + id));
   const saveBook = (id, b) => write(BOOK_PREFIX + id, b);
+  // Progress is kept by chapter position. If labelled units were added before Chapter 1 (book.lead) after a
+  // reader started, move their saved chapters along so nothing is lost or misplaced. Runs once per change.
+  function alignBook(id, b, book){
+    const lead = book.lead || 0, had = b.lead || 0;
+    if(lead === had) return b;
+    if(Object.keys(b.prog).length){
+      const d = lead - had, np = {};
+      Object.keys(b.prog).forEach(k => { if(+k + d >= 0) np[+k + d] = b.prog[k]; });
+      b.prog = np; b.ch = Math.max(0, (b.ch || 0) + d);
+    }
+    b.lead = lead; saveBook(id, b);
+    return b;
+  }
 
   const levelIdx = xp => { let i = 0; LEVELS.forEach((l,k) => { if(xp >= l.min) i = k; }); return i; };
   const mult = () => G.combo >= 5 ? 2 : G.combo >= 3 ? 1.5 : 1;
@@ -153,5 +184,5 @@ const RQ = (() => {
     saveGlobal();
   }
 
-  return {G, LEVELS, GLOBAL_BADGES, freshProg, saveGlobal, loadBook, saveBook, levelIdx, mult, exportData, importData, resetAll};
+  return {G, LEVELS, GLOBAL_BADGES, freshProg, saveGlobal, loadBook, saveBook, alignBook, levelIdx, mult, exportData, importData, resetAll};
 })();

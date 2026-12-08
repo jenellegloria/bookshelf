@@ -6,7 +6,8 @@ const UI = (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* A book can call its parts something other than chapters, e.g. {"unit":"Book","unitShort":"Book","numerals":"roman"}. */
   const toRoman = n => { let r = "", v = [[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]; for(const [a,s] of v) while(n >= a){ r += s; n -= a; } return r; };
-  const chLabel = (book, c, short) => `${short ? (book.unitShort || "Ch.") : (book.unit || "Chapter")} ${book.numerals === "roman" ? toRoman(c.n) : c.n}`;
+  // A unit with its own label in the source (e.g. Moby-Dick's "Etymology") shows that instead of a number.
+  const chLabel = (book, c, short) => c.label ? c.label : `${short ? (book.unitShort || "Ch.") : (book.unit || "Chapter")} ${book.numerals === "roman" ? toRoman(c.n) : c.n}`;
   const escHTML = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
   let actx = null;

@@ -24,7 +24,7 @@
   const CHAPTERS = BOOK.chapters;
   const L = (c, short) => UI.chLabel(BOOK, c, short);
   const BITE = BOOK.bite || "paragraph";
-  const B = RQ.loadBook(bookId);
+  const B = RQ.alignBook(bookId, RQ.loadBook(bookId), BOOK);
   if(!(B.ch < CHAPTERS.length)) B.ch = 0;
   document.title = `${BOOK.title}: Reading Quest`;
 
@@ -35,7 +35,7 @@
   const doneCount = () => STEPS.filter((_,i) => P.quiz[i]).length;
   const anyDone = () => Object.values(B.prog).some(p => Object.keys(p.quiz || {}).length);
   const secId = si => `c${CHAPTERS[B.ch].n}s${si}`;
-  const chapId = () => `ch${CHAPTERS[B.ch].n}`;
+  const chapId = () => CHAPTERS[B.ch].id || `ch${CHAPTERS[B.ch].n}`;
   const bookBadgeCount = () => (BOOK.badges || []).filter(b => B.badges[b.id]).length;
   UI.setBadgeCounter(() => Object.keys(G.badges).length + bookBadgeCount());
 

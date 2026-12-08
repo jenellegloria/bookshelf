@@ -16,7 +16,7 @@
     $("#shelf").innerHTML = `<p class="notice">The library couldn't be loaded.</p>`;
   }
 
-  const stores = Object.fromEntries(books.map(b => [b.id, RQ.loadBook(b.id)]));
+  const stores = Object.fromEntries(books.map(b => [b.id, RQ.alignBook(b.id, RQ.loadBook(b.id), b)]));
   const bookBadges = () => books.reduce((n,b) => n + (b.badges || []).filter(x => stores[b.id].badges[x.id]).length, 0);
   UI.setBadgeCounter(() => Object.keys(G.badges).length + bookBadges());
   const anyDone = () => books.some(b => Object.values(stores[b.id].prog).some(p => Object.keys(p.quiz || {}).length));
@@ -32,7 +32,7 @@
       const pct = total ? Math.round(done/total*100) : 0;
       return `<a class="book" href="reader.html?book=${encodeURIComponent(b.id)}">
         <h2>${escHTML(b.title)}</h2>
-        <p class="by">${escHTML(b.byline || `${b.author}, ${b.year}`)} · ${b.chapters.length} ${b.chapters.length === 1 ? (b.unit || "Chapter").toLowerCase() : (b.unitPlural || "chapters")}</p>
+        <p class="by">${escHTML(b.byline || `${b.author}, ${b.year}`)} · ${b.chapters.length - (b.lead || 0)} ${b.chapters.length - (b.lead || 0) === 1 ? (b.unit || "Chapter").toLowerCase() : (b.unitPlural || "chapters")}</p>
         <div class="meta"><span>${started ? `${UI.chLabel(b, ch, true)}${ch.title ? ": " + escHTML(ch.title) : ""}` : "Not started"}</span><span><b>${done}</b> of ${total} steps</span></div>
         <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
         <span class="btn ${started ? "gold" : "ghost"}">${started ? "Continue" : "Start"}</span>
